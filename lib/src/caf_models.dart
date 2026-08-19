@@ -224,6 +224,7 @@ class PacketTable {
 
   /// Encodes an integer to `data` using variable-length encoding technique (varint) format
   List<int> encodeVarint(int value) {
+    if (value == 0) return [0];
     List<int> byts = [];
     var cur = value;
     while (cur != 0) {

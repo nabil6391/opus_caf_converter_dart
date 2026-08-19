@@ -184,6 +184,7 @@ class OggReader {
       }
 
       for (var segment in segments) {
+        if (segment.isEmpty) continue;
         trailingData.add(segment.length);
         audioData.addAll(segment);
       }
